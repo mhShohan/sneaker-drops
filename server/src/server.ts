@@ -1,7 +1,6 @@
 import { config } from '@/config';
 import { logger } from '@/utils/logger';
 import { Server, createServer } from 'http';
-
 import app from './app';
 
 let server: Server = createServer(app);

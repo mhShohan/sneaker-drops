@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const authRoutes = ['/login'];
+const authRoutes = ['/login', '/register'];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -22,5 +22,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/login'],
+  matcher: ['/', '/login', '/register'],
 };

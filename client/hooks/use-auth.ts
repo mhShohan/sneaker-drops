@@ -15,8 +15,9 @@ export function useLogin() {
     mutationFn: (data: LoginInput) => authApi.login(data),
     onSuccess: async (response) => {
       if (response.success && response.data) {
-        setAuth(response.data.user, response.data.token);
-        await storeAccessToken(response.data.token);
+        console.log('Login successful:', response.data);
+        setAuth(response.data.user, response.data.accessToken);
+        await storeAccessToken(response.data.accessToken);
         queryClient.setQueryData(['user'], response.data.user);
       }
     },

@@ -27,7 +27,13 @@ export interface LoginInput {
   password: string;
 }
 
+export interface RegisterInput {
+  username: string;
+  email: string;
+  password: string;
+}
+
 export interface AuthResponse {
   user: User;
-  token: string;
+  accessToken: string;
 }
