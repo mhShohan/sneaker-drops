@@ -11,8 +11,8 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log('Seeding database...');
 
-  await prisma.reservation.deleteMany();
   await prisma.purchase.deleteMany();
+  await prisma.reservation.deleteMany();
   await prisma.drop.deleteMany();
   await prisma.user.deleteMany();
 
