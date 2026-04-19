@@ -1,6 +1,7 @@
 import { PrismaClient, UserRole } from '../generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import dotenv from 'dotenv';
+import bcrypt from 'bcryptjs';
 
 dotenv.config();
 
@@ -15,6 +16,9 @@ async function main() {
   await prisma.drop.deleteMany();
   await prisma.user.deleteMany();
 
+  const salt = await bcrypt.genSalt(10);
+  const hashedPassword = await bcrypt.hash('pass1234', salt);
+
   console.log('Delete all data from tables');
 
   const users = await Promise.all([
@@ -22,7 +26,7 @@ async function main() {
       data: {
         email: 'admin@example.com',
         username: 'admin',
-        password: 'pass1234',
+        password: hashedPassword,
         role: UserRole.ADMIN,
       },
     }),
@@ -30,21 +34,21 @@ async function main() {
       data: {
         email: 'user1@example.com',
         username: 'user1',
-        password: 'pass1234',
+        password: hashedPassword,
       },
     }),
     prisma.user.create({
       data: {
         email: 'user3@example.com',
         username: 'user3',
-        password: 'pass1234',
+        password: hashedPassword,
       },
     }),
     prisma.user.create({
       data: {
         email: 'user2@example.com',
         username: 'user2',
-        password: 'pass1234',
+        password: hashedPassword,
       },
     }),
   ]);

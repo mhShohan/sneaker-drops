@@ -29,10 +29,7 @@ class App {
     this.app.use(express.json({ limit: '100kb' }));
     this.app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
-    // Development logging
-    if (config.NODE_ENV === 'development') {
-      this.app.use(morgan('dev'));
-    }
+    this.app.use(morgan('dev'));
   }
 
   private initializeRoutes(): void {
