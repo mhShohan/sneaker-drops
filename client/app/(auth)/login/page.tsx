@@ -19,7 +19,7 @@ export default function LoginPage() {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      email: 'shohan@gmail.com',
+      email: 'user1@example.com',
       password: 'pass1234',
     },
   });
@@ -82,10 +82,6 @@ export default function LoginPage() {
             <Link href='/register' className='text-blue-500'>
               Register here
             </Link>
-          </div>
-          <div className='bg-muted/50 text-muted-foreground mt-5 rounded-lg px-3 py-2 text-center text-xs'>
-            <p className='text-foreground/80 font-medium'>Testing Credentials</p>
-            <p>shohan@gmail.com / pass1234</p>
           </div>
         </CardContent>
       </Card>

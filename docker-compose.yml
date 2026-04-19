@@ -5,16 +5,18 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: postgres
+      POSTGRES_DB: sneakers_db
     ports:
       - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U postgres -d postgres']
-      interval: 5s
-      timeout: 5s
+      interval: 30s
+      timeout: 30s
       retries: 5
+    networks:
+      - sneakers_network
 
   redis:
     image: redis:latest
@@ -25,9 +27,11 @@ services:
       - redis_data:/data
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
-      interval: 5s
-      timeout: 5s
+      interval: 30s
+      timeout: 30s
       retries: 5
+    networks:
+      - sneakers_network
 
   server:
     build:
@@ -41,7 +45,7 @@ services:
       PORT: 4000
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/sneakers_db
       REDIS_URL: redis://redis:6379
-      JWT_ACCESS_SECRET: change-me-in-production
+      JWT_ACCESS_SECRET: super_secret_key
       JWT_EXPIRES_IN: 2h
       CORS_ORIGIN: http://localhost:3000
       RESERVATION_TTL_MS: 60000
@@ -52,6 +56,8 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+    networks:
+      - sneakers_network
 
   migrate:
     build:
@@ -63,6 +69,8 @@ services:
       postgres:
         condition: service_healthy
     command: ['sh', 'scripts/migrate-and-seed.sh']
+    networks:
+      - sneakers_network
 
   client:
     build:
@@ -76,7 +84,13 @@ services:
       - '3000:3000'
     depends_on:
       - server
+    networks:
+      - sneakers_network
 
 volumes:
   postgres_data:
   redis_data:
+
+networks:
+  sneakers_network:
+    driver: bridge
