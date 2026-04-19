@@ -28,6 +28,7 @@ COPY --from=build /app/generated ./generated
 COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/prisma.config.ts ./prisma.config.ts
 COPY --from=build /app/scripts ./scripts
+RUN chmod +x scripts/migrate-and-seed.sh
 COPY --from=build /app/package.json ./package.json
 
 EXPOSE 4000
