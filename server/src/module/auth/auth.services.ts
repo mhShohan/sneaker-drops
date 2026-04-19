@@ -65,6 +65,21 @@ class AuthService extends BaseServices {
 
     throw new AppError(httpStatus.UNAUTHORIZED, 'Invalid email or password', 'Unauthorized');
   }
+
+  async getProfile(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        role: true,
+        createdAt: true,
+      },
+    });
+    if (!user) throw new AppError(404, 'User not found');
+    return user;
+  }
 }
 
 export const authService = new AuthService();

@@ -6261,7 +6261,6 @@ export namespace Prisma {
 
   export type ReservationWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    one_active_reservation_per_user_per_drop?: ReservationOne_active_reservation_per_user_per_dropCompoundUniqueInput
     AND?: ReservationWhereInput | ReservationWhereInput[]
     OR?: ReservationWhereInput[]
     NOT?: ReservationWhereInput | ReservationWhereInput[]
@@ -6274,7 +6273,7 @@ export namespace Prisma {
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     drop?: XOR<DropScalarRelationFilter, DropWhereInput>
     purchase?: XOR<PurchaseNullableScalarRelationFilter, PurchaseWhereInput> | null
-  }, "id" | "one_active_reservation_per_user_per_drop">
+  }, "id">
 
   export type ReservationOrderByWithAggregationInput = {
     id?: SortOrder
@@ -6994,12 +6993,6 @@ export namespace Prisma {
   export type PurchaseNullableScalarRelationFilter = {
     is?: PurchaseWhereInput | null
     isNot?: PurchaseWhereInput | null
-  }
-
-  export type ReservationOne_active_reservation_per_user_per_dropCompoundUniqueInput = {
-    userId: string
-    dropId: string
-    status: $Enums.ReservationStatus
   }
 
   export type ReservationCountOrderByAggregateInput = {

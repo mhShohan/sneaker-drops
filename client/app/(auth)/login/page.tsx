@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useLogin } from '@/hooks/use-auth';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FieldValues, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -38,7 +39,7 @@ export default function LoginPage() {
 
   return (
     <div className='page-pattern flex min-h-screen items-center justify-center p-4'>
-      <Card className='shadow-card md:shadow-card-hover w-full max-w-md border-0 transition-shadow'>
+      <Card className='shadow-card rounded-xl shadow-2xl md:shadow-card-hover w-full max-w-md border-0 transition-shadow'>
         <CardHeader className='pb-2 text-center'>
           <CardTitle className='text-2xl font-semibold tracking-tight'>Welcome Back</CardTitle>
           <CardDescription>Sign in to your account</CardDescription>
@@ -70,15 +71,21 @@ export default function LoginPage() {
             </div>
             <Button
               type='submit'
-              className='h-10 w-full font-medium'
+              className='h-10 w-full font-medium rounded-full'
               disabled={loginMutation.isPending}
             >
               {loginMutation.isPending ? <>Logging in...</> : 'Login'}
             </Button>
           </form>
+          <div className='flex justify-center items-center gap-2 mt-2'>
+            <p>Do not have an account?</p>
+            <Link href='/register' className='text-blue-500'>
+              Register here
+            </Link>
+          </div>
           <div className='bg-muted/50 text-muted-foreground mt-5 rounded-lg px-3 py-2 text-center text-xs'>
             <p className='text-foreground/80 font-medium'>Testing Credentials</p>
-            <p>admin@restaurant.com / admin123</p>
+            <p>shohan@gmail.com / pass1234</p>
           </div>
         </CardContent>
       </Card>

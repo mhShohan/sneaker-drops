@@ -1,10 +1,9 @@
-import type { AccessTokenPayload } from '@/utils/AuthToken';
-
-declare global {
-  namespace Express {
-    interface Request {
-      user: AccessTokenPayload;
-      validatedQuery?: unknown;
-    }
+declare namespace Express {
+  interface Request {
+    user: {
+      id: string;
+      email: string;
+      role: string;
+    };
   }
 }

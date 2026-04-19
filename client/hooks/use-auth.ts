@@ -4,8 +4,7 @@ import { storeAccessToken } from '@/app/actions';
 import { authApi } from '@/lib/api/auth';
 import { LoginInput } from '@/lib/types';
 import { useAuthStore } from '@/stores';
-
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export function useLogin() {
   const setAuth = useAuthStore((s) => s.setAuth);
@@ -15,7 +14,6 @@ export function useLogin() {
     mutationFn: (data: LoginInput) => authApi.login(data),
     onSuccess: async (response) => {
       if (response.success && response.data) {
-        console.log('Login successful:', response.data);
         setAuth(response.data.user, response.data.accessToken);
         await storeAccessToken(response.data.accessToken);
         queryClient.setQueryData(['user'], response.data.user);
@@ -24,21 +22,10 @@ export function useLogin() {
   });
 }
 
-export function useProfile() {
-  return useQuery({
-    queryKey: ['user'],
-    queryFn: async () => {
-      const res = await authApi.getProfile();
-      if (res.success && res.data) return res.data;
-      throw new Error(res.message);
-    },
-    retry: false,
-  });
-}
-
 export function useLogout() {
   const logout = useAuthStore((s) => s.logout);
   const queryClient = useQueryClient();
+
   return () => {
     logout();
     queryClient.clear();

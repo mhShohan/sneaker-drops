@@ -1,4 +1,4 @@
-import { PrismaClient } from '../generated/prisma/client';
+import { PrismaClient, UserRole } from '../generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import dotenv from 'dotenv';
 
@@ -9,6 +9,47 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log('Seeding database...');
+
+  await prisma.reservation.deleteMany();
+  await prisma.purchase.deleteMany();
+  await prisma.drop.deleteMany();
+  await prisma.user.deleteMany();
+
+  console.log('Delete all data from tables');
+
+  const users = await Promise.all([
+    prisma.user.create({
+      data: {
+        email: 'admin@example.com',
+        username: 'admin',
+        password: 'pass1234',
+        role: UserRole.ADMIN,
+      },
+    }),
+    prisma.user.create({
+      data: {
+        email: 'user1@example.com',
+        username: 'user1',
+        password: 'pass1234',
+      },
+    }),
+    prisma.user.create({
+      data: {
+        email: 'user3@example.com',
+        username: 'user3',
+        password: 'pass1234',
+      },
+    }),
+    prisma.user.create({
+      data: {
+        email: 'user2@example.com',
+        username: 'user2',
+        password: 'pass1234',
+      },
+    }),
+  ]);
+
+  console.log(`Created ${users.length} users`);
 
   // Create sample drops
   const drops = await Promise.all([

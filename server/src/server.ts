@@ -1,12 +1,19 @@
+/// <reference path="./interfaces/index.d.ts" />
 import { config } from '@/config';
 import { logger } from '@/utils/logger';
 import { Server, createServer } from 'http';
 import app from './app';
+import { initializeSocket } from './lib/socket';
+import { startReservationExpiryWorker } from './jobs/reservationExpiry';
 
 let server: Server = createServer(app);
 
 async function main() {
   try {
+    // Initialize Socket.io with the HTTP server
+    initializeSocket(server);
+    startReservationExpiryWorker();
+
     server = server.listen(config.PORT, () => {
       logger.info(`Server is listening on port ${config.PORT}`);
     });

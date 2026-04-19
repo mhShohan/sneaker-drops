@@ -4,10 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useLogin } from '@/hooks/use-auth';
 import { authApi } from '@/lib/api/auth';
-import apiClient from '@/lib/api/client';
 import { useMutation } from '@tanstack/react-query';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FieldValues, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -44,7 +43,7 @@ export default function RegisterPage() {
         username: data.username,
         password: data.password,
       });
-      toast.success('Registration successful!');
+      toast.success('Registration successful! Please log in.');
       router.replace('/login');
     } catch (err: unknown) {
       toast.error('Registration failed. Please check your credentials and try again.');
@@ -53,12 +52,12 @@ export default function RegisterPage() {
 
   return (
     <div className='page-pattern flex min-h-screen items-center justify-center p-4'>
-      <Card className='shadow-card md:shadow-card-hover w-full max-w-md border-0 transition-shadow'>
+      <Card className='shadow-card rounded-xl shadow-2xl md:shadow-card-hover w-full max-w-md border-0 transition-shadow'>
         <CardHeader className='pb-2 text-center'>
           <CardTitle className='text-2xl font-semibold tracking-tight'>Welcome</CardTitle>
           <CardDescription>Create an account to get started</CardDescription>
         </CardHeader>
-        <CardContent className='pt-2'>
+        <CardContent className=''>
           <form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
             <div className='space-y-2'>
               <Label htmlFor='email'>Email</Label>
@@ -110,12 +109,19 @@ export default function RegisterPage() {
             </div>
             <Button
               type='submit'
-              className='h-10 w-full font-medium'
+              className='h-10 w-full font-medium rounded-full'
               disabled={registerMutation.isPending}
             >
               {registerMutation.isPending ? <>Registering...</> : 'Register'}
             </Button>
           </form>
+
+          <div className='flex justify-center items-center gap-2 mt-2'>
+            <p>Already have an account?</p>
+            <Link href='/login' className='text-blue-500'>
+              Login here
+            </Link>
+          </div>
         </CardContent>
       </Card>
     </div>

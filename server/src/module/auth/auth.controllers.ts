@@ -29,6 +29,16 @@ class AuthController extends BaseController {
       },
     });
   });
+
+  getProfile = this.asyncHandler(async (req, res) => {
+    const user = await authService.getProfile(req.user.id);
+
+    this.ApiResponse.success(res, {
+      statusCode: this.httpStatus.OK,
+      message: 'User profile fetched successfully',
+      data: user,
+    });
+  });
 }
 
 const authController = new AuthController();

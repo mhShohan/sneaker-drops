@@ -21,7 +21,7 @@ const fontMono = IBM_Plex_Mono({
 });
 
 export const metadata = {
-  title: 'TechZu Task',
+  title: 'Sneaker Drops',
   description: '',
 };
 

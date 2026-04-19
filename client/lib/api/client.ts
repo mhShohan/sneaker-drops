@@ -1,5 +1,7 @@
 'use client';
 
+import { useAuthStore } from '@/stores/authStore';
+import { logout } from '@/utils/logout';
 import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
 
 const API_BASE_URL =
@@ -16,7 +18,7 @@ const apiClient: AxiosInstance = axios.create({
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     if (typeof window !== 'undefined') {
-      const token = localStorage.getItem('token');
+      const token = useAuthStore.getState().token;
       if (token) config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -26,17 +28,9 @@ apiClient.interceptors.request.use(
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error: AxiosError) => {
-    if (error.response?.status === 401 && typeof window !== 'undefined') {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '/login';
-    }
-
-    if (error.response?.status === 403 && typeof window !== 'undefined') {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '/login';
+  async (error) => {
+    if (error.response?.status === 401) {
+      await logout();
     }
     return Promise.reject(error);
   },
